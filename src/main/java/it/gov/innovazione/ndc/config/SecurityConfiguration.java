@@ -81,12 +81,17 @@ public class SecurityConfiguration {
     /** Gestione dell'alerter (utenti, profili, eventi): riservata agli admin. */
     private static final String[] ALERTER_PATHS = {"/user/**", "/profile/**", "/event/**"};
 
-    /** Dashboard statistiche del pannello di amministrazione. */
+    /** Dashboard statistiche del pannello di amministrazione (gli aggregati sono in {@link #PUBLIC_READ_PATHS}). */
     private static final String[] DASHBOARD_PATHS = {"/dashboard/**"};
 
-    /** Consultazione pubblica (GET/HEAD): catalogo, vocabolari, stato, documentazione API, probe. */
+    /**
+     * Consultazione pubblica (GET/HEAD): catalogo, vocabolari, statistiche aggregate della
+     * dashboard (usate dal sito pubblico), stato, documentazione API, probe.
+     * {@code /dashboard/raw-data} resta protetto.
+     */
     private static final String[] PUBLIC_READ_PATHS = {
         "/semantic-assets", "/semantic-assets/**",
+        "/dashboard/aggregated-count-data", "/dashboard/aggregated-time-data",
         "/vocabularies", "/vocabularies/**",
         "/check-url",
         "/status",

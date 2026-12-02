@@ -79,8 +79,8 @@ class EndpointAuthorizationMvcTest {
             Map.entry("POST /validate/repo/{owner}/{repo}/{revision:.+}", PUBLIC),
             Map.entry("GET /validate/repo/{validationId}", PUBLIC),
             // dashboard
-            Map.entry("GET /dashboard/aggregated-count-data", PROTECTED),
-            Map.entry("GET /dashboard/aggregated-time-data", PROTECTED),
+            Map.entry("GET /dashboard/aggregated-count-data", PUBLIC),
+            Map.entry("GET /dashboard/aggregated-time-data", PUBLIC),
             Map.entry("GET /dashboard/raw-data", PROTECTED),
             // job di harvesting
             Map.entry("POST /jobs/harvest", PROTECTED),
@@ -206,7 +206,7 @@ class EndpointAuthorizationMvcTest {
 
         @Test
         void harvesterCanReadDashboard() throws Exception {
-            mockMvc.perform(get("/dashboard/aggregated-count-data").with(httpBasic("test-user", "test-password")))
+            mockMvc.perform(get("/dashboard/raw-data").with(httpBasic("test-user", "test-password")))
                     .andExpect(status().isOk());
         }
 
@@ -257,21 +257,21 @@ class EndpointAuthorizationMvcTest {
 
         @Test
         void viewerCanReadDashboard() throws Exception {
-            mockMvc.perform(get("/dashboard/aggregated-count-data")
+            mockMvc.perform(get("/dashboard/raw-data")
                             .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_NDC_VIEWER"))))
                     .andExpect(status().isOk());
         }
 
         @Test
         void serviceCannotReadDashboard() throws Exception {
-            mockMvc.perform(get("/dashboard/aggregated-count-data")
+            mockMvc.perform(get("/dashboard/raw-data")
                             .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_NDC_SERVICE"))))
                     .andExpect(status().isForbidden());
         }
 
         @Test
         void harvesterCanReadDashboard() throws Exception {
-            mockMvc.perform(get("/dashboard/aggregated-count-data").with(httpBasic("test-user", "test-password")))
+            mockMvc.perform(get("/dashboard/raw-data").with(httpBasic("test-user", "test-password")))
                     .andExpect(status().isOk());
         }
     }
