@@ -197,6 +197,8 @@ No authentication required. Authorization is deny-by-default: any endpoint not l
 | `GET` | `/semantic-assets/stats` | Yearly asset statistics |
 | `GET` | `/semantic-assets/mlt` | Assets similar to a given one |
 | `GET` | `/semantic-assets/changelog` | Change history of an asset |
+| `GET` | `/dashboard/aggregated-count-data` | Aggregated asset counts (catalog statistics page) |
+| `GET` | `/dashboard/aggregated-time-data` | Aggregated harvest durations (catalog statistics page) |
 | `GET` | `/vocabularies` | List of controlled vocabularies |
 | `GET` | `/vocabularies/{agencyId}/{keyConceptId}` | Vocabulary data |
 | `GET` | `/vocabularies/{agencyId}/{keyConceptId}/{id}` | Single vocabulary item |
@@ -238,7 +240,7 @@ Roles required with OAuth2 enabled:
 | `GET` | `/config/repository/{id}/runs/.../delta[/summary]` | Resource changes of a harvest run | admin, viewer |
 | `GET` | `/config/metadata`, `/config/{repoId}` | Config keys metadata, per-repo configuration | admin, viewer |
 | `POST/PUT/DELETE` | `/config/{repoId}[/{configKey}]` | Set/update/delete per-repo configuration | admin |
-| `GET` | `/dashboard/...` | Dashboard data (raw, time/count aggregates) | admin, viewer |
+| `GET` | `/dashboard/raw-data` | Dashboard raw data (JSON or CSV) | admin, viewer |
 | `*` | `/event`, `/profile`, `/user` | Alerter events, profiles, and users | admin |
 
 Methods not listed above on `/jobs/**`, `/config/**` and `/dashboard/**` require `NDC_ADMIN`; any other path requires an authenticated user.
